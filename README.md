@@ -2,7 +2,10 @@
 
 ### Descubre el mundo, vive nuevas historias. 🐶
 
-Aplicación web desarrollada con **React, Vite, React Router, Apollo Client y Mock Service Worker (MSW)** que simula una agencia de viajes mediante la integración de servicios REST y GraphQL.
+**Sitio web:** https://panshoow.github.io/viajes-shiro/  
+**Código fuente:** https://github.com/PanshoOw/viajes-shiro
+
+Aplicación web desarrollada con **React, Vite, React Router, Apollo Client y Mock Service Worker (MSW)** que simula una agencia de viajes mediante la integración de servicios REST y GraphQL. **Disponible en GitHub Pages.**
 
 ---
 
@@ -42,7 +45,7 @@ Desarrollar una aplicación web utilizando React que integre servicios REST y Gr
 - Optimizar consultas mediante caché en memoria.
 - Organizar el código en componentes, páginas y servicios.
 - Implementar una interfaz responsive.
-- Preparar la aplicación para su publicación mediante GitHub Pages.
+- Publicar la aplicación mediante GitHub Pages y automatizar su despliegue con GitHub Actions.
 
 ---
 
@@ -248,6 +251,9 @@ GitHub Pages es un servicio de alojamiento estático.
 
 ```text
 viajes-shiro/
+├── .github/
+│   └── workflows/
+│       └── deploy.yml
 │
 ├── public/
 │   └── mockServiceWorker.js
@@ -328,7 +334,11 @@ Para ejecutar el proyecto se requiere:
 
 ### 1. Obtener el proyecto
 
-Clonar el repositorio desde GitHub una vez publicada su dirección definitiva.
+Clonar el repositorio público desde GitHub:
+
+```bash
+git clone https://github.com/PanshoOw/viajes-shiro.git
+```
 
 ### 2. Abrir la carpeta del proyecto
 
@@ -380,7 +390,7 @@ Para consultar vuelos y hoteles de Tokio:
 http://localhost:5173/#/destinos/tokio
 ```
 
-**Importante:** actualmente Mock Service Worker se inicializa durante el desarrollo. Por tanto, las pruebas de integración REST y GraphQL deben realizarse mediante `npm run dev` hasta que se complete la configuración de producción.
+**Importante:** MSW se inicializa tanto en el servidor de desarrollo (`npm run dev`) como en la versión publicada en GitHub Pages. Las API REST y GraphQL están simuladas; no requieren un backend externo.
 
 ---
 
@@ -393,6 +403,8 @@ La aplicación utiliza Mock Service Worker para simular un servicio REST.
 ```http
 GET /api/destinos
 ```
+
+En GitHub Pages, el endpoint se solicita bajo `/viajes-shiro/api/destinos`.
 
 ### Respuesta
 
@@ -443,6 +455,8 @@ La aplicación utiliza MSW para simular un endpoint GraphQL.
 ```http
 POST /graphql
 ```
+
+En GitHub Pages, el endpoint se solicita bajo `/viajes-shiro/graphql`.
 
 ### Operación implementada
 
@@ -806,42 +820,39 @@ Este comando genera los archivos estáticos de la aplicación en el directorio `
 npm run preview
 ```
 
-**Importante:** la compilación de producción no habilita automáticamente los servicios simulados. La inicialización de MSW para el entorno publicado se configurará como parte del despliegue en GitHub Pages.
+**Importante:** la compilación de producción incluye la configuración para inicializar MSW. Después de `npm run build`, ejecuta `npm run preview` para verificar localmente la versión compilada; la aplicación también está publicada en GitHub Pages.
 
 ---
 
 ## 🌐 Publicación en GitHub Pages
 
-La actividad contempla la publicación del proyecto mediante GitHub Pages.
+La aplicación está publicada en GitHub Pages y su despliegue se realiza automáticamente mediante GitHub Actions.
 
-Para ello, se utilizarán:
+La publicación utiliza:
 
 - Un repositorio público de GitHub.
 - La compilación de producción generada mediante Vite.
 - La configuración de la ruta base del proyecto.
 - React Router mediante `HashRouter`.
-- La configuración necesaria para que los servicios REST y GraphQL simulados funcionen en el entorno publicado.
+- MSW configurado para interceptar solicitudes REST y GraphQL en la versión publicada.
 
 **GitHub Pages:** https://panshoow.github.io/viajes-shiro/
 
-La aplicación se despliega mediante GitHub Actions.
+El workflow `.github/workflows/deploy.yml` separa la compilación y la publicación en dos trabajos: `build` y `deploy` (`needs: build`).
 
-Vite utiliza la ruta base `/viajes-shiro/` para generar
-correctamente los recursos estáticos.
+Vite utiliza la ruta base `/viajes-shiro/` para generar correctamente los recursos estáticos.
 
 La navegación se implementa mediante HashRouter.
 
-Los servicios REST y GraphQL se simulan utilizando MSW,
-que se inicializa tanto en desarrollo como en producción.
+Los servicios REST y GraphQL se simulan utilizando MSW, que se inicializa tanto en desarrollo como en producción.
 
-La publicación se realiza automáticamente cuando se
-incorporan cambios a la rama principal `main`.
+La publicación se realiza automáticamente cuando se incorporan cambios a la rama principal `main`.
 
 ---
 
 ## 🌍 Compatibilidad entre navegadores
 
-La aplicación deberá comprobarse en diferentes navegadores modernos.
+La versión publicada se ha comprobado funcionalmente. Para documentar la compatibilidad entre navegadores, se propone la siguiente matriz; sus resultados individuales deben registrarse después de ejecutar cada prueba en el navegador correspondiente.
 
 ### Matriz de pruebas
 
@@ -862,7 +873,7 @@ Se comprobarán especialmente:
 - Actualización de datos.
 - Compatibilidad visual.
 
-Los resultados de estas pruebas se documentarán después de ejecutarlas.
+**Estado de la matriz:** pendientes de registrar resultados individuales por navegador. No se atribuyen pruebas a Chrome, Edge o Firefox sin evidencia específica.
 
 ---
 
@@ -905,10 +916,8 @@ La aplicación permite explorar y comparar alternativas simuladas, pero no const
 
 ## 🔗 Repositorio
 
-**Proyecto:** Viajes Shiro
-
-**GitHub:** https://github.com/PanshoOw/viajes-shiro
-
+**Proyecto:** Viajes Shiro  
+**GitHub:** https://github.com/PanshoOw/viajes-shiro  
 **Aplicación web:** https://panshoow.github.io/viajes-shiro/
 
 ---
