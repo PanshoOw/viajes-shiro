@@ -95,7 +95,7 @@ Implementar una aplicación web React que consulte destinos, vuelos y hoteles a 
 | V8 | Recopilación de información de cobertura. |
 | ESLint | Análisis estático del código y de las pruebas. |
 | Git y GitHub | Control de versiones y alojamiento del repositorio. |
-| GitHub Actions y GitHub Pages | Compilación y publicación automatizadas. |
+| GitHub Actions y GitHub Pages | Integración continua, validación automatizada, compilación y despliegue continuo. |
 
 ---
 
@@ -263,8 +263,7 @@ viajes-shiro/
 │       ├── 01-pruebas-jest.png
 │       ├── 02-cobertura-global.png
 │       ├── 03-reporte-cobertura-html.png
-│       ├── 04-eslint.png
-│       └── 05-build.png
+│       └── 04-eslint-y-build.png
 ├── public/
 │   └── mockServiceWorker.js
 ├── src/
@@ -334,8 +333,8 @@ viajes-shiro/
 | `src/mocks/` | Datos, handlers e inicialización de MSW. |
 | `src/utils/` | Utilidades transversales. |
 | `tests/` | Suites y configuración del entorno automatizado. |
-| `docs/evidencias/` | Capturas de los resultados de validación. |
-| `.github/workflows/` | Automatización de la compilación y publicación. |
+| `evidencias/` | Capturas de los resultados de validación. |
+| `.github/workflows/` | Automatización del análisis estático, pruebas, cobertura, compilación y publicación. |
 
 Los directorios generados `node_modules/`, `dist/` y `coverage/` no forman parte de la estructura versionada del código fuente.
 
@@ -740,7 +739,7 @@ Para abrir el informe en Windows después de generar la cobertura:
 start coverage/index.html
 ```
 
-La carpeta `coverage/` se genera automáticamente y está excluida del control de versiones y de ESLint. Las capturas relevantes se conservan por separado en `docs/evidencias/`.
+La carpeta `coverage/` se genera automáticamente y está excluida del control de versiones y de ESLint. Las capturas relevantes se conservan por separado en `evidencias/`.
 
 ---
 
@@ -752,31 +751,25 @@ Las siguientes evidencias documentan los resultados de la semana 6. Las capturas
 
 Validación de las nueve suites y las 36 pruebas satisfactorias.
 
-![Ejecución satisfactoria de 9 suites y 36 pruebas](docs/evidencias/01-pruebas-jest.png)
+![Ejecución satisfactoria de 9 suites y 36 pruebas](evidencias/01-pruebas-jest.png)
 
 ### Evidencia 2 — Cobertura global
 
 Resultado obtenido al ejecutar `npm run test:coverage`, con las cuatro métricas globales y el detalle por archivo.
 
-![Resultados de cobertura de Jest](docs/evidencias/02-cobertura-global.png)
+![Resultados de cobertura de Jest](evidencias/02-cobertura-global.png)
 
 ### Evidencia 3 — Reporte HTML
 
 Visualización del informe de cobertura generado por Jest en el navegador.
 
-![Informe HTML de cobertura](docs/evidencias/03-reporte-cobertura-html.png)
+![Informe HTML de cobertura](evidencias/03-reporte-cobertura-html.png)
 
-### Evidencia 4 — Análisis estático
+### Evidencia 4 — Análisis estático y compilación de producción
 
-Validación del código mediante ESLint después de excluir los artefactos generados del análisis.
+Validación satisfactoria del código mediante ESLint, con cero errores y cero advertencias, y compilación de producción mediante Vite.
 
-![Ejecución satisfactoria de ESLint](docs/evidencias/04-eslint.png)
-
-### Evidencia 5 — Compilación de producción
-
-Generación satisfactoria de la aplicación estática mediante Vite.
-
-![Compilación de producción mediante Vite](docs/evidencias/05-build.png)
+![Validación satisfactoria de ESLint y compilación de Vite](evidencias/04-eslint-y-build.png)
 
 ---
 
@@ -865,7 +858,16 @@ Push a main
  GitHub Actions
      |
      v
- build: instalar dependencias y compilar
+ build: instalar dependencias
+     |
+     v
+ Ejecutar ESLint
+     |
+     v
+ Ejecutar Jest y validar cobertura
+     |
+     v
+ Compilar mediante Vite
      |
      v
  Subir artefacto dist/
@@ -876,7 +878,7 @@ Push a main
 
 La tarea `deploy` depende de la finalización satisfactoria de `build`. Vite utiliza `/viajes-shiro/` como ruta base de producción y React Router administra las rutas internas mediante `HashRouter`. MSW se inicializa en la aplicación publicada para ofrecer las integraciones simuladas.
 
-El workflow existente automatiza la compilación y publicación. Los resultados de Jest, cobertura y ESLint documentados en este README corresponden a la validación local de la semana 6. Su ejecución dentro del workflow no se atribuye a la configuración actual.
+El workflow automatiza la integración y el despliegue continuo (CI/CD). Antes de compilar y publicar la aplicación, ejecuta ESLint y las pruebas automatizadas mediante Jest, verificando también el cumplimiento de los umbrales globales de cobertura del 70 %. Si alguna de estas validaciones falla, el proceso de despliegue se interrumpe.
 
 ---
 
