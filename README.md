@@ -258,8 +258,7 @@ viajes-shiro/
 ├── .github/
 │   └── workflows/
 │       └── deploy.yml
-├── docs/
-│   └── evidencias/
+├── evidencias/
 │       ├── 01-pruebas-jest.png
 │       ├── 02-cobertura-global.png
 │       ├── 03-reporte-cobertura-html.png
