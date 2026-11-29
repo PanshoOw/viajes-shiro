@@ -32,6 +32,12 @@ jobs:
       - name: Instalar dependencias
         run: npm ci
 
+      - name: Run ESLint
+        run: npm run lint
+
+      - name: Run automated tests and coverage
+        run: npm run test:coverage
+
       - name: Compilar proyecto
         run: npm run build
 

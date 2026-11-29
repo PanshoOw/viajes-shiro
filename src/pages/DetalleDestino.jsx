@@ -1,12 +1,8 @@
 import { useParams, Link } from 'react-router'
 import { useQuery } from '@apollo/client/react'
 import { OBTENER_OPCIONES_VIAJE } from '../graphql/consultas.js'
-
-const formatoPrecio = new Intl.NumberFormat('es-CL', {
-  style: 'currency',
-  currency: 'CLP',
-  maximumFractionDigits: 0
-})
+import VueloTarjeta from '../components/VueloTarjeta.jsx'
+import HotelTarjeta from '../components/HotelTarjeta.jsx'
 
 function DetalleDestino() {
   const { id } = useParams()
@@ -24,8 +20,8 @@ function DetalleDestino() {
   const opciones = data?.opcionesViaje
 
   function actualizarOpciones() {
-    void refetch().catch((fallo) => {
-      console.error('No fue posible actualizar las opciones:', fallo)
+    void refetch().catch((error_) => {
+      console.error('No fue posible actualizar las opciones:', error_)
     })
   }
 
@@ -117,46 +113,10 @@ function DetalleDestino() {
 
             <div className="opciones-cuadricula">
               {opciones.vuelos.map((vuelo) => (
-                <article
+                <VueloTarjeta
                   key={vuelo.id}
-                  className="opcion-tarjeta"
-                >
-                  <div className="opcion-tarjeta__superior">
-                    <h3>{vuelo.aerolinea}</h3>
-
-                    <span
-                      className={
-                        vuelo.disponible
-                          ? 'disponibilidad disponibilidad--si'
-                          : 'disponibilidad disponibilidad--no'
-                      }
-                    >
-                      {vuelo.disponible
-                        ? 'Disponible'
-                        : 'No disponible'}
-                    </span>
-                  </div>
-
-                  <p>
-                    <strong>Origen:</strong> {vuelo.origen}
-                  </p>
-
-                  <p>
-                    <strong>Destino:</strong> {vuelo.destino}
-                  </p>
-
-                  <p>
-                    <strong>Fecha de salida:</strong> {vuelo.fechaSalida}
-                  </p>
-
-                  <div className="opcion-tarjeta__precio">
-                    <span>Precio del vuelo</span>
-
-                    <strong>
-                      {formatoPrecio.format(vuelo.precioCLP)}
-                    </strong>
-                  </div>
-                </article>
+                  vuelo={vuelo}
+                />
               ))}
             </div>
           </section>
@@ -182,42 +142,10 @@ function DetalleDestino() {
 
             <div className="opciones-cuadricula">
               {opciones.hoteles.map((hotel) => (
-                <article
+                <HotelTarjeta
                   key={hotel.id}
-                  className="opcion-tarjeta"
-                >
-                  <div className="opcion-tarjeta__superior">
-                    <h3>{hotel.nombre}</h3>
-
-                    <span
-                      className={
-                        hotel.disponible
-                          ? 'disponibilidad disponibilidad--si'
-                          : 'disponibilidad disponibilidad--no'
-                      }
-                    >
-                      {hotel.disponible
-                        ? 'Disponible'
-                        : 'No disponible'}
-                    </span>
-                  </div>
-
-                  <p>
-                    <strong>Entrada:</strong> {hotel.fechaEntrada}
-                  </p>
-
-                  <p>
-                    <strong>Salida:</strong> {hotel.fechaSalida}
-                  </p>
-
-                  <div className="opcion-tarjeta__precio">
-                    <span>Precio por noche</span>
-
-                    <strong>
-                      {formatoPrecio.format(hotel.precioNocheCLP)}
-                    </strong>
-                  </div>
-                </article>
+                  hotel={hotel}
+                />
               ))}
             </div>
           </section>

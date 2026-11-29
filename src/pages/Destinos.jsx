@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link, useSearchParams } from 'react-router'
+import DestinoTarjeta from '../components/DestinoTarjeta.jsx'
 import { obtenerDestinos } from '../services/destinosService.js'
 
 const MENSAJES_CONOCIDOS = new Set([
@@ -150,42 +151,12 @@ function Destinos() {
             </button>
           </div>
 
-          <div className="destinos-cuadricula">
+                    <div className="destinos-cuadricula">
             {destinos.map((destino) => (
-              <article
+              <DestinoTarjeta
                 key={destino.id}
-                className="destino-tarjeta"
-              >
-                <div className="destino-tarjeta__encabezado">
-                  <span className="destino-tarjeta__pais">
-                    {destino.pais}
-                  </span>
-
-                  <h2>{destino.nombre}</h2>
-                </div>
-
-                <div className="destino-tarjeta__contenido">
-                  <p>{destino.descripcion}</p>
-
-                  <h3>Actividades populares</h3>
-
-                  <ul>
-                    {destino.actividades.map((actividad) => (
-                      <li key={actividad}>
-                        {actividad}
-                      </li>
-                    ))}
-                  </ul>
-
-                  <Link
-                    to={`/destinos/${destino.id}`}
-                    className="destino-tarjeta__enlace"
-                  >
-                    <span>Consultar vuelos y hoteles</span>
-                    <span aria-hidden="true">→</span>
-                  </Link>
-                </div>
-              </article>
+                destino={destino}
+              />
             ))}
           </div>
         </>

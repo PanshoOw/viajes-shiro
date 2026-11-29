@@ -1,3 +1,5 @@
+import { construirUrlApi } from '../utils/urlApi.js'
+
 const DURACION_CACHE = 60_000
 
 const SIMULACIONES = new Set([
@@ -10,7 +12,7 @@ let cacheDestinos = null
 
 // Construir la URL de la API REST
 function construirUrl(simulacion) {
-  const ruta = `${import.meta.env.BASE_URL}api/destinos`
+  const ruta = construirUrlApi('api/destinos')
 
   return SIMULACIONES.has(simulacion)
     ? `${ruta}?simular=${simulacion}`
@@ -59,7 +61,7 @@ async function procesarJSON(respuesta, signal) {
       throw error
     }
 
-    if (error instanceof SyntaxError) {
+    if (error?.name === 'SyntaxError') {
       throw new Error(
         'El servidor devolvió información JSON inválida.',
         { cause: error }

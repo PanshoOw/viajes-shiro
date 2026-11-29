@@ -1,7 +1,8 @@
 import { ApolloClient, HttpLink, InMemoryCache } from '@apollo/client'
+import { construirUrlApi } from '../utils/urlApi.js'
 
 const httpLink = new HttpLink({
-  uri: `${import.meta.env.BASE_URL}graphql`
+  uri: construirUrlApi('graphql')
 })
 
 export const apolloClient = new ApolloClient({

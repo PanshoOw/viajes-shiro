@@ -2,25 +2,52 @@
 
 ### Descubre el mundo, vive nuevas historias. 🐶
 
-**Sitio web:** https://panshoow.github.io/viajes-shiro/  
-**Código fuente:** https://github.com/PanshoOw/viajes-shiro
+[![React](https://img.shields.io/badge/React-Frontend-149ECA)](https://react.dev/)
+[![Jest](https://img.shields.io/badge/Jest-36%2F36%20pruebas-brightgreen)](https://jestjs.io/)
+[![Coverage](https://img.shields.io/badge/Cobertura%20de%20l%C3%ADneas-95.56%25-brightgreen)](#resultados-de-cobertura)
+[![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-Sitio%20web-222222)](https://panshoow.github.io/viajes-shiro/)
 
-Aplicación web desarrollada con **React, Vite, React Router, Apollo Client y Mock Service Worker (MSW)** que simula una agencia de viajes mediante la integración de servicios REST y GraphQL. **Disponible en GitHub Pages.**
+**Aplicación web:** https://panshoow.github.io/viajes-shiro/  
+**Repositorio:** https://github.com/PanshoOw/viajes-shiro
+
+Viajes Shiro es una agencia de viajes simulada desarrollada con React, Vite, React Router, Apollo Client y Mock Service Worker (MSW). El proyecto integra servicios REST y GraphQL e incorpora pruebas automatizadas con Jest y React Testing Library.
+
+> Resultados de la validación local de la semana 6: 9 suites satisfactorias, 36 pruebas superadas, 95,56 % de cobertura de líneas y 0 errores o advertencias de ESLint. Las insignias representan estos resultados registrados; no son indicadores dinámicos de integración continua.
 
 ---
 
 ## 📖 Descripción del proyecto
 
-**Viajes Shiro** es una aplicación web que permite explorar destinos turísticos y consultar alternativas de vuelos y hoteles para planificar viajes.
+La aplicación permite explorar destinos turísticos y consultar opciones de vuelos y alojamiento mediante una interfaz adaptable a diferentes dispositivos. Su propósito académico es demostrar la integración de un frontend React con distintos mecanismos de comunicación y verificar su comportamiento mediante pruebas reproducibles.
 
-Su objetivo principal es demostrar la integración entre componentes frontend desarrollados con React y servicios backend simulados mediante dos tecnologías de comunicación:
+El proyecto corresponde a la segunda experiencia de aprendizaje de la asignatura **Desarrollo Frontend II (PFY2202)** de Duoc UC. Se desarrolla de manera incremental:
 
-- **REST:** utilizado para obtener información general de los destinos turísticos disponibles.
-- **GraphQL:** utilizado para consultar vuelos y hoteles asociados a un destino específico.
+| Semana | Actividad | Alcance |
+|---|---|---|
+| 5 | Integrando nuestro frontend con backend | Integración REST y GraphQL, estados de interfaz, caché y publicación web. |
+| 6 | Desarrollando y ejecutando pruebas unitarias | Refactorización, pruebas unitarias y de integración, cobertura y evidencias. |
 
-La aplicación incorpora navegación dinámica, estados de carga, manejo de errores, validación de respuestas, optimización de consultas y una interfaz adaptable a diferentes dispositivos.
+## 📑 Contenido
 
-El proyecto fue desarrollado para la asignatura **Desarrollo Frontend II (PFY2202)** de Duoc UC, correspondiente a la evaluación sumativa de la semana 5, segunda experiencia de aprendizaje.
+- [Objetivos](#-objetivos)
+- [Tecnologías utilizadas](#-tecnologías-utilizadas)
+- [Funcionalidades principales](#-funcionalidades-principales)
+- [Arquitectura de integración](#-arquitectura-de-integración)
+- [Mejoras de modularidad](#-mejoras-de-modularidad--semana-6)
+- [Navegación](#-navegación)
+- [Estructura del proyecto](#-estructura-del-proyecto)
+- [Instalación y ejecución](#-instalación-y-ejecución)
+- [API REST](#-api-rest-simulada)
+- [API GraphQL](#-api-graphql-simulada)
+- [Pruebas funcionales manuales](#-pruebas-funcionales-manuales)
+- [Pruebas automatizadas](#-pruebas-automatizadas--semana-6)
+- [Resultados de cobertura](#resultados-de-cobertura)
+- [Evidencias](#-evidencias-de-validación)
+- [Calidad, diseño y accesibilidad](#-calidad-del-código)
+- [Publicación](#-publicación-en-github-pages)
+- [Compatibilidad entre navegadores](#-compatibilidad-entre-navegadores)
+- [Alcance y limitaciones](#-alcance-y-limitaciones)
+- [Información académica](#-información-académica)
 
 ---
 
@@ -28,222 +55,199 @@ El proyecto fue desarrollado para la asignatura **Desarrollo Frontend II (PFY220
 
 ### Objetivo general
 
-Desarrollar una aplicación web utilizando React que integre servicios REST y GraphQL simulados, permitiendo consultar destinos turísticos, vuelos y hoteles mediante una interfaz funcional, organizada y responsive.
+Implementar una aplicación web React que consulte destinos, vuelos y hoteles a través de servicios REST y GraphQL simulados, con una arquitectura modular y una estrategia de pruebas automatizadas que permita verificar su funcionamiento y calidad.
 
 ### Objetivos específicos
 
-- Implementar una aplicación frontend utilizando React y Vite.
-- Configurar la navegación mediante React Router.
-- Simular servicios REST y GraphQL utilizando Mock Service Worker.
-- Consumir una API REST mediante la Fetch API.
-- Implementar consultas GraphQL utilizando Apollo Client.
-- Obtener información específica mediante variables GraphQL.
-- Administrar estados mediante hooks de React.
-- Mostrar indicadores durante las solicitudes asíncronas.
-- Gestionar errores de conexión, respuestas HTTP y datos inválidos.
-- Incorporar mecanismos de actualización de información.
-- Optimizar consultas mediante caché en memoria.
-- Organizar el código en componentes, páginas y servicios.
-- Implementar una interfaz responsive.
+- Organizar la interfaz mediante componentes reutilizables, páginas y servicios independientes.
+- Gestionar rutas estáticas y dinámicas utilizando React Router.
+- Consumir servicios REST mediante Fetch API y consultas GraphQL mediante Apollo Client.
+- Simular el backend con MSW en desarrollo, producción y pruebas automatizadas.
+- Administrar los estados de carga, disponibilidad, errores y recuperación.
+- Validar las respuestas recibidas y optimizar las solicitudes mediante caché.
+- Implementar pruebas unitarias con Jest y pruebas de comportamiento con React Testing Library.
+- Verificar las interacciones de usuario y los flujos de datos REST y GraphQL.
+- Superar la cobertura académica del 50 % en sentencias, funciones y líneas, estableciendo un umbral global interno del 70 %.
+- Mantener un código analizado por ESLint, una compilación reproducible y evidencias de ejecución.
 - Publicar la aplicación mediante GitHub Pages y automatizar su despliegue con GitHub Actions.
 
 ---
 
 ## 🛠️ Tecnologías utilizadas
 
-| Tecnología | Responsabilidad |
+| Tecnología | Aplicación en el proyecto |
 |---|---|
-| React | Desarrollo de componentes e interfaces. |
-| Vite | Entorno de desarrollo y compilación. |
-| JavaScript | Implementación de la lógica de programación. |
-| HTML5 | Estructura semántica de la aplicación. |
-| CSS3 | Estilos personalizados y diseño responsive. |
-| React Router | Navegación entre páginas y rutas dinámicas. |
-| Mock Service Worker | Simulación de servicios REST y GraphQL. |
-| Fetch API | Obtención de destinos turísticos mediante REST. |
-| GraphQL | Consultas estructuradas de vuelos y hoteles. |
-| Apollo Client | Ejecución y administración de consultas GraphQL. |
-| InMemoryCache | Almacenamiento temporal de resultados GraphQL. |
-| React Hooks | Gestión de estados y efectos. |
-| AbortController | Cancelación de solicitudes REST. |
-| ESLint | Análisis estático y calidad del código. |
-| Git y GitHub | Control de versiones y alojamiento del código fuente. |
+| React y React Hooks | Componentes, estados y efectos de la interfaz. |
+| Vite | Servidor de desarrollo y compilación de producción. |
+| JavaScript (ES Modules) | Lógica de programación y organización modular. |
+| HTML5 y CSS3 | Estructura semántica, estilos y diseño responsive. |
+| React Router | Navegación, rutas dinámicas y página 404. |
+| Fetch API y AbortController | Solicitudes REST y cancelación de operaciones. |
+| GraphQL | Consulta de vuelos y hoteles mediante variables. |
+| Apollo Client e InMemoryCache | Ejecución de operaciones GraphQL, caché y actualización. |
+| Mock Service Worker (MSW) | Interceptación de solicitudes REST y GraphQL. |
+| Jest | Ejecución de pruebas y control de umbrales de cobertura. |
+| React Testing Library / DOM Testing Library | Renderizado de componentes y consultas sobre el DOM. |
+| Jest DOM | Aserciones sobre elementos de la interfaz. |
+| User Event | Simulación de interacciones de usuario. |
+| Babel / babel-jest | Transformación de JSX conservando los módulos ESM. |
+| jest-fixed-jsdom | Entorno DOM de pruebas con API web compatibles con MSW. |
+| V8 | Recopilación de información de cobertura. |
+| ESLint | Análisis estático del código y de las pruebas. |
+| Git y GitHub | Control de versiones y alojamiento del repositorio. |
+| GitHub Actions y GitHub Pages | Compilación y publicación automatizadas. |
 
 ---
 
 ## 🚀 Funcionalidades principales
 
-### 🏠 Página de inicio
+### Página de inicio
 
-La aplicación presenta una página de bienvenida con la identidad visual de Viajes Shiro.
+La portada presenta la identidad de Viajes Shiro, información introductoria y un acceso directo a la exploración de destinos.
 
-Incluye información introductoria sobre la agencia y un botón que permite acceder a los destinos turísticos.
+### Exploración de destinos
 
-La interfaz utiliza una estética inspirada en los viajes, con una combinación de azul profundo, turquesa, tonos arena y elementos decorativos.
+La página de destinos recupera seis ciudades mediante REST. Las tarjetas muestran el país, nombre, descripción y actividades populares, además de un enlace para consultar vuelos y hoteles.
 
-### 🌍 Exploración de destinos
+| Destino | País | Identificador |
+|---|---|---|
+| Tokio | Japón | `tokio` |
+| Madrid | España | `madrid` |
+| Roma | Italia | `roma` |
+| Nueva York | Estados Unidos | `nueva-york` |
+| Río de Janeiro | Brasil | `rio-de-janeiro` |
+| Santiago | Chile | `santiago` |
 
-Los usuarios pueden consultar los destinos disponibles mediante una API REST simulada.
+### Consulta de vuelos y hoteles
 
-Cada destino incluye:
+Al elegir una ciudad, la aplicación realiza una operación GraphQL que devuelve dos colecciones de alternativas asociadas al identificador del destino.
 
-- Identificador único.
-- Nombre de la ciudad.
-- País.
-- Descripción turística.
-- Actividades populares.
-
-Actualmente se incluyen seis destinos de demostración:
-
-| Destino | País |
+| Vuelos | Hoteles |
 |---|---|
-| Tokio | Japón |
-| Madrid | España |
-| Roma | Italia |
-| Nueva York | Estados Unidos |
-| Río de Janeiro | Brasil |
-| Santiago | Chile |
+| Aerolínea | Nombre del establecimiento |
+| Origen y destino | Fecha de entrada y salida |
+| Fecha de salida | Precio por noche en CLP |
+| Precio del vuelo en CLP | Disponibilidad |
+| Disponibilidad | |
 
-Los destinos se presentan mediante tarjetas dinámicas.
+Los datos se presentan con componentes reutilizables. El formato monetario se centraliza mediante `Intl.NumberFormat`, con configuración regional `es-CL` y moneda `CLP`.
 
-Cada tarjeta incorpora un enlace que permite consultar las alternativas de vuelos y hoteles correspondientes.
+### Estados de interfaz y recuperación
 
-### ✈️ Consulta de vuelos
-
-Al seleccionar un destino, la aplicación utiliza GraphQL para recuperar las alternativas de vuelos disponibles.
-
-Cada vuelo incluye:
-
-- Aerolínea.
-- Ciudad de origen.
-- Ciudad de destino.
-- Fecha de salida.
-- Precio expresado en pesos chilenos.
-- Estado de disponibilidad.
-
-Los vuelos se presentan mediante tarjetas que permiten comparar las alternativas.
-
-### 🏨 Consulta de hoteles
-
-La aplicación también permite consultar hoteles asociados al destino seleccionado.
-
-Cada hotel incluye:
-
-- Nombre del establecimiento.
-- Fecha de entrada.
-- Fecha de salida.
-- Precio por noche expresado en pesos chilenos.
-- Estado de disponibilidad.
-
-La información se obtiene mediante la misma operación GraphQL utilizada para consultar los vuelos.
-
-### 🔄 Actualización de disponibilidad
-
-La página de detalle incorpora un botón **Actualizar disponibilidad**.
-
-Esta funcionalidad utiliza `refetch()` de Apollo Client para repetir la consulta GraphQL y solicitar información actualizada.
-
-Durante la actualización se comunica al usuario que la operación se encuentra en proceso.
-
-### ⏳ Indicadores de carga
-
-La aplicación muestra mensajes informativos mientras se ejecutan solicitudes HTTP.
-
-Para REST:
-
-**Estamos buscando los mejores destinos para ti...**
-
-Para GraphQL:
-
-**Consultando vuelos y hoteles disponibles...**
-
-Los servicios simulados incorporan retrasos artificiales para permitir comprobar estos estados.
-
-### ⚠️ Manejo de errores
-
-La integración REST contempla diferentes escenarios:
-
-| Situación | Comportamiento |
+| Escenario | Comportamiento de la aplicación |
 |---|---|
-| Respuesta HTTP correcta | Muestra los destinos disponibles. |
-| Error HTTP 500 | Informa de un problema temporal del servidor. |
-| JSON inválido | Informa que el servidor devolvió información incorrecta. |
-| Error de conexión | Informa que no fue posible conectar con el servicio. |
-| Estructura de datos incorrecta | Informa que la respuesta no cumple el formato esperado. |
+| Solicitud REST en curso | Informa que se están buscando destinos. |
+| Consulta GraphQL en curso | Informa que se están consultando vuelos y hoteles. |
+| Respuesta satisfactoria | Presenta la información mediante tarjetas. |
+| Error HTTP 500 u otro estado HTTP no satisfactorio | Comunica el problema al usuario. |
+| JSON inválido | Distingue el error de procesamiento de un error de conexión. |
+| Fallo de red | Informa que no se pudo acceder al servicio. |
+| Estructura REST incorrecta | Rechaza los datos que no cumplen el formato esperado. |
+| Listado vacío | Presenta un mensaje informativo. |
+| Error GraphQL | Muestra un mensaje de error y permite volver a consultar otros destinos. |
+| Destino inexistente | Informa que el destino no fue encontrado. |
+| Ruta desconocida | Presenta la página 404 con acceso al inicio. |
 
-La aplicación diferencia los errores producidos durante la conexión de aquellos generados al procesar la información recibida.
+La página de destinos permite reintentar una consulta fallida. MSW incorpora retrasos artificiales para representar solicitudes asíncronas y permitir observar los estados de carga.
 
-En las consultas GraphQL también se administran estados de carga, errores y resultados sin información.
+### Actualización y caché
 
-### 🔁 Recuperación ante errores
+**REST:** el servicio conserva los destinos obtenidos correctamente durante 60 segundos. El botón **Actualizar destinos** fuerza una nueva consulta, sin esperar el vencimiento de la caché. Las solicitudes pueden cancelarse mediante `AbortController` cuando corresponde.
 
-La interfaz incorpora alternativas de recuperación.
+**GraphQL:** Apollo Client administra una caché en memoria con `InMemoryCache`. El botón **Actualizar disponibilidad** ejecuta `refetch()` para obtener una nueva respuesta. La interfaz comunica el estado de actualización y evita repetir la acción mientras está en curso.
 
-En la página de destinos, el usuario puede:
+---
 
-- Reintentar una solicitud fallida.
-- Regresar a la página principal.
+## 🧩 Arquitectura de integración
 
-En las páginas de detalle, puede regresar al listado de destinos y consultar otras alternativas.
+```text
+                            USUARIO
+                               |
+                        React / Router
+                               |
+               +---------------+---------------+
+               |                               |
+          Destinos.jsx                 DetalleDestino.jsx
+               |                               |
+       destinosService.js                 Apollo Client
+               |                               |
+           Fetch API                         GraphQL
+               |                               |
+        GET /api/destinos                POST /graphql
+               |                               |
+          Handler REST                   Handler GraphQL
+               |                               |
+         Lista de destinos                 Vuelos / Hoteles
+               |                               |
+       DestinoTarjeta.jsx        VueloTarjeta.jsx / HotelTarjeta.jsx
+```
 
-### ⚡ Optimización de consultas
+La presentación está separada de las operaciones de comunicación y de los datos simulados. Una utilidad común (`urlApi.js`) construye las direcciones de ambos servicios en función del entorno.
 
-La aplicación utiliza dos mecanismos de caché.
+### Simulación según el entorno
 
-**Caché REST**
+```text
+   Navegador (desarrollo / producción)          Jest (Node.js)
+                  |                                  |
+          mocks/browser.js                    mocks/server.js
+            setupWorker()                       setupServer()
+                  |                                  |
+                  +----------------+-----------------+
+                                   |
+                   handlers.js / graphqlHandlers.js
+                                   |
+                          Respuestas simuladas
+```
 
-El servicio de destinos almacena temporalmente las respuestas correctas en memoria.
+Los mismos handlers atienden las solicitudes de la aplicación y las pruebas. Esta estrategia evita mantener implementaciones duplicadas del backend simulado y permite verificar la integración de los componentes con sus clientes de comunicación.
 
-Los datos tienen una vigencia de **60 segundos**.
+---
 
-Una vez vencido ese periodo, la siguiente consulta solicita información nuevamente.
+## 🧱 Mejoras de modularidad — Semana 6
 
-También existe un botón **Actualizar destinos** que permite forzar una nueva solicitud sin esperar el vencimiento de la caché.
+Como respuesta a la retroalimentación de la semana anterior, se extrajeron componentes y utilidades para reducir la duplicación, mejorar la separación de responsabilidades y facilitar las pruebas.
 
-**Caché GraphQL**
+| Módulo | Responsabilidad |
+|---|---|
+| `DestinoTarjeta.jsx` | Presentar un destino y sus actividades, con acceso al detalle. |
+| `VueloTarjeta.jsx` | Presentar la información de un vuelo, su precio y disponibilidad. |
+| `HotelTarjeta.jsx` | Presentar los datos de alojamiento, su tarifa y disponibilidad. |
+| `BarraNavegacion.jsx` | Centralizar la navegación y la identificación de la ruta activa. |
+| `formatoPrecio.js` | Compartir un único formateador monetario. |
+| `urlApi.js` | Centralizar la construcción de URL para REST y GraphQL. |
+| `destinosService.js` | Encapsular solicitudes, validaciones, errores y caché REST. |
+| `server.js` | Reutilizar las simulaciones de MSW en el entorno de pruebas. |
 
-Apollo Client administra una caché en memoria mediante `InMemoryCache`.
+### Beneficios
 
-Esto permite reutilizar resultados de consultas anteriores cuando corresponde.
+- Menor duplicación y mayor cohesión de los componentes.
+- Separación entre presentación, comunicación y simulación de servicios.
+- Aplicación del principio DRY (Don't Repeat Yourself).
+- Mayor facilidad de mantenimiento y verificación independiente.
+- Compatibilidad de las direcciones de los servicios entre Vite, Jest y GitHub Pages.
 
-La función `refetch()` permite solicitar nuevamente la información al servicio GraphQL.
+### Mejora detectada mediante pruebas
+
+Una prueba del servicio REST reveló que una respuesta JSON inválida podía clasificarse como un error genérico de lectura en el entorno de Jest. La implementación utilizaba `instanceof SyntaxError`, cuya comprobación puede depender del contexto de ejecución del objeto de error.
+
+Se modificó la clasificación para utilizar `error?.name === 'SyntaxError'`, manteniendo el mensaje específico esperado y la causa original del error. La prueba inicialmente fallida pasó tras la corrección, sin alterar la aserción que verificaba el comportamiento.
 
 ---
 
 ## 🧭 Navegación
 
-La aplicación utiliza React Router y `HashRouter`.
+Se utiliza `HashRouter` de React Router porque GitHub Pages sirve archivos estáticos. Las rutas internas se resuelven mediante el fragmento de la URL sin depender de reglas de reescritura en el servidor.
 
-Las rutas disponibles son:
-
-| Ruta | Descripción |
+| Ruta relativa | Vista |
 |---|---|
-| `/#/` | Página de inicio. |
-| `/#/destinos` | Listado de destinos turísticos. |
-| `/#/destinos/:id` | Consulta de vuelos y hoteles de un destino. |
-| Otras rutas | Página 404. |
+| `/#/` | Inicio |
+| `/#/destinos` | Listado de destinos |
+| `/#/destinos/:id` | Detalle de vuelos y hoteles |
+| Cualquier otra ruta | Página 404 |
 
-### Rutas dinámicas
+Ejemplo: `/#/destinos/tokio`. El componente de detalle recupera el identificador con `useParams()` y lo utiliza como variable de la operación GraphQL.
 
-Cada destino utiliza un identificador único.
-
-Por ejemplo:
-
-```text
-/#/destinos/tokio
-/#/destinos/madrid
-/#/destinos/roma
-```
-
-El identificador se obtiene mediante el hook `useParams()` de React Router.
-
-Posteriormente, se utiliza como variable en la consulta GraphQL.
-
-### ¿Por qué utilizamos HashRouter?
-
-GitHub Pages es un servicio de alojamiento estático.
-
-`HashRouter` permite gestionar la navegación mediante el fragmento `#` de la URL, evitando depender de reglas de reescritura del servidor para resolver rutas internas.
+En producción, estas rutas se encuentran bajo la base `/viajes-shiro/`.
 
 ---
 
@@ -254,41 +258,65 @@ viajes-shiro/
 ├── .github/
 │   └── workflows/
 │       └── deploy.yml
-│
+├── docs/
+│   └── evidencias/
+│       ├── 01-pruebas-jest.png
+│       ├── 02-cobertura-global.png
+│       ├── 03-reporte-cobertura-html.png
+│       ├── 04-eslint.png
+│       └── 05-build.png
 ├── public/
 │   └── mockServiceWorker.js
-│
 ├── src/
 │   ├── components/
-│   │   └── BarraNavegacion.jsx
-│   │
+│   │   ├── BarraNavegacion.jsx
+│   │   ├── DestinoTarjeta.jsx
+│   │   ├── HotelTarjeta.jsx
+│   │   └── VueloTarjeta.jsx
 │   ├── graphql/
 │   │   ├── apolloClient.js
 │   │   └── consultas.js
-│   │
 │   ├── mocks/
 │   │   ├── browser.js
 │   │   ├── datosViajes.js
 │   │   ├── graphqlHandlers.js
-│   │   └── handlers.js
-│   │
+│   │   ├── handlers.js
+│   │   └── server.js
 │   ├── pages/
 │   │   ├── Inicio.jsx
 │   │   ├── Destinos.jsx
 │   │   ├── DetalleDestino.jsx
 │   │   └── PaginaNoEncontrada.jsx
-│   │
 │   ├── services/
 │   │   └── destinosService.js
-│   │
+│   ├── utils/
+│   │   ├── formatoPrecio.js
+│   │   └── urlApi.js
 │   ├── App.css
 │   ├── App.jsx
 │   ├── index.css
 │   └── main.jsx
-│
+├── tests/
+│   ├── components/
+│   │   ├── DestinoTarjeta.test.jsx
+│   │   ├── HotelTarjeta.test.jsx
+│   │   └── VueloTarjeta.test.jsx
+│   ├── integration/
+│   │   ├── App.test.jsx
+│   │   └── msw.test.js
+│   ├── pages/
+│   │   ├── Destinos.test.jsx
+│   │   └── DetalleDestino.test.jsx
+│   ├── services/
+│   │   └── destinosService.test.js
+│   ├── utils/
+│   │   └── formatoPrecio.test.js
+│   ├── setup.js
+│   └── styleMock.js
 ├── .gitignore
 ├── eslint.config.js
 ├── index.html
+├── jest.config.js
 ├── package.json
 ├── package-lock.json
 ├── README.md
@@ -297,27 +325,19 @@ viajes-shiro/
 
 ### Organización de responsabilidades
 
-**`components/`**
+| Directorio | Contenido |
+|---|---|
+| `src/components/` | Componentes de presentación reutilizables y navegación. |
+| `src/pages/` | Vistas principales y gestión de los estados de interfaz. |
+| `src/services/` | Lógica de acceso REST y procesamiento de respuestas. |
+| `src/graphql/` | Configuración del cliente y operaciones GraphQL. |
+| `src/mocks/` | Datos, handlers e inicialización de MSW. |
+| `src/utils/` | Utilidades transversales. |
+| `tests/` | Suites y configuración del entorno automatizado. |
+| `docs/evidencias/` | Capturas de los resultados de validación. |
+| `.github/workflows/` | Automatización de la compilación y publicación. |
 
-Contiene componentes reutilizables relacionados con la interfaz y la navegación.
-
-**`pages/`**
-
-Contiene las páginas principales de la aplicación.
-
-**`services/`**
-
-Centraliza el consumo REST, la validación de respuestas, el manejo de errores y la caché de destinos.
-
-**`graphql/`**
-
-Contiene la configuración de Apollo Client y las operaciones GraphQL utilizadas por la aplicación.
-
-**`mocks/`**
-
-Contiene los handlers REST y GraphQL, los datos simulados y la configuración de Mock Service Worker.
-
-Esta organización permite separar las responsabilidades de presentación, navegación y comunicación con los servicios.
+Los directorios generados `node_modules/`, `dist/` y `coverage/` no forman parte de la estructura versionada del código fuente.
 
 ---
 
@@ -325,78 +345,57 @@ Esta organización permite separar las responsabilidades de presentación, naveg
 
 ### Requisitos previos
 
-Para ejecutar el proyecto se requiere:
+- Git.
+- Node.js y npm compatibles con las dependencias del proyecto. El workflow de despliegue utiliza Node.js 22.
+- Navegador moderno con soporte para Service Workers.
+- Editor de código, como Visual Studio Code (opcional).
 
-- Node.js en una versión compatible con Vite.
-- npm.
-- Un navegador web moderno.
-- Un editor de código, preferentemente Visual Studio Code.
-
-### 1. Obtener el proyecto
-
-Clonar el repositorio público desde GitHub:
+### 1. Clonar el repositorio
 
 ```bash
 git clone https://github.com/PanshoOw/viajes-shiro.git
-```
-
-### 2. Abrir la carpeta del proyecto
-
-```bash
 cd viajes-shiro
 ```
 
-### 3. Instalar las dependencias
+### 2. Instalar dependencias
 
 ```bash
-npm install
+npm ci
 ```
 
-Este comando instalará las dependencias definidas en `package.json`.
+El comando instala las dependencias de acuerdo con `package-lock.json`. Para ejecutar las pruebas y compilar el proyecto se requieren también las dependencias de desarrollo.
 
-### 4. Iniciar el servidor de desarrollo
+### 3. Ejecutar la aplicación
 
 ```bash
 npm run dev
 ```
 
-Vite mostrará la dirección local de la aplicación.
+Vite informa la dirección local. Habitualmente se encuentra en `http://localhost:5173/`, aunque el puerto puede variar.
 
-Generalmente:
+Ejemplos de acceso local:
 
-```text
-http://localhost:5173/
-```
+- Inicio: `http://localhost:5173/`
+- Destinos: `http://localhost:5173/#/destinos`
+- Detalle de Tokio: `http://localhost:5173/#/destinos/tokio`
 
-El puerto puede variar si ya se encuentra ocupado.
+MSW se inicializa en el navegador tanto en desarrollo como en la versión compilada. No se necesita iniciar un servidor REST o GraphQL externo.
 
-### 5. Acceder a la aplicación
+### Comandos disponibles
 
-Abrir en el navegador:
-
-```text
-http://localhost:5173/
-```
-
-Para explorar destinos:
-
-```text
-http://localhost:5173/#/destinos
-```
-
-Para consultar vuelos y hoteles de Tokio:
-
-```text
-http://localhost:5173/#/destinos/tokio
-```
-
-**Importante:** MSW se inicializa tanto en el servidor de desarrollo (`npm run dev`) como en la versión publicada en GitHub Pages. Las API REST y GraphQL están simuladas; no requieren un backend externo.
+| Comando | Finalidad |
+|---|---|
+| `npm run dev` | Iniciar Vite en desarrollo. |
+| `npm test` | Ejecutar todas las pruebas. |
+| `npm run test:watch` | Ejecutar pruebas en modo observación. |
+| `npm run test:coverage` | Ejecutar pruebas, medir cobertura y verificar los umbrales. |
+| `npm run lint` | Analizar el código con ESLint. |
+| `npm run build` | Generar la aplicación de producción. |
+| `npm run preview` | Visualizar la compilación de producción localmente. |
 
 ---
 
 ## 🌐 API REST simulada
-
-La aplicación utiliza Mock Service Worker para simular un servicio REST.
 
 ### Endpoint
 
@@ -404,13 +403,11 @@ La aplicación utiliza Mock Service Worker para simular un servicio REST.
 GET /api/destinos
 ```
 
-En GitHub Pages, el endpoint se solicita bajo `/viajes-shiro/api/destinos`.
+En GitHub Pages, la ruta solicitada es `/viajes-shiro/api/destinos`. MSW intercepta la solicitud y proporciona los datos simulados.
 
-### Respuesta
+### Ejemplo de respuesta
 
-El servicio devuelve un objeto JSON que contiene un arreglo de destinos.
-
-Ejemplo simplificado:
+Ejemplo ilustrativo de la estructura esperada (el contenido descriptivo puede variar respecto de los datos del handler):
 
 ```json
 {
@@ -419,36 +416,36 @@ Ejemplo simplificado:
       "id": "tokio",
       "nombre": "Tokio",
       "pais": "Japón",
-      "descripcion": "Una ciudad donde la tradición japonesa convive con la tecnología y la modernidad.",
-      "actividades": [
-        "Visitar templos",
-        "Explorar Akihabara",
-        "Disfrutar la gastronomía japonesa"
-      ]
+      "descripcion": "Explora la cultura japonesa.",
+      "actividades": ["Visitar templos", "Recorrer la ciudad"]
     }
   ]
 }
 ```
 
-### Implementación
+La respuesta habitual contiene los seis destinos de demostración.
 
-**`src/mocks/handlers.js`**
+### Escenarios simulados
 
-Define la respuesta REST simulada.
+| Parámetro de consulta | Respuesta |
+|---|---|
+| Sin parámetro | HTTP 200 con el listado de destinos. |
+| `?simular=500` | HTTP 500. |
+| `?simular=json-invalido` | HTTP 200 con contenido JSON inválido. |
+| `?simular=red` | Error de red simulado. |
 
-**`src/services/destinosService.js`**
+Las simulaciones pueden activarse desde la ruta de la aplicación, por ejemplo `/#/destinos?simular=500`. El servicio gestiona la construcción de la solicitud correspondiente.
 
-Realiza las solicitudes HTTP mediante `fetch()`, comprueba los estados HTTP, procesa las respuestas y administra la caché.
+### Archivos participantes
 
-**`src/pages/Destinos.jsx`**
-
-Consume el servicio y presenta la información en la interfaz.
+- `src/mocks/handlers.js`: define la respuesta y los escenarios REST.
+- `src/services/destinosService.js`: ejecuta la solicitud, valida el estado HTTP, procesa el JSON, comprueba la estructura y administra la caché.
+- `src/pages/Destinos.jsx`: administra los estados de interfaz y renderiza las tarjetas.
+- `src/components/DestinoTarjeta.jsx`: presenta cada destino.
 
 ---
 
 ## 🔷 API GraphQL simulada
-
-La aplicación utiliza MSW para simular un endpoint GraphQL.
 
 ### Endpoint
 
@@ -456,9 +453,9 @@ La aplicación utiliza MSW para simular un endpoint GraphQL.
 POST /graphql
 ```
 
-En GitHub Pages, el endpoint se solicita bajo `/viajes-shiro/graphql`.
+En producción, se solicita `/viajes-shiro/graphql`. Apollo Client envía la operación y MSW devuelve los datos correspondientes.
 
-### Operación implementada
+### Operación GraphQL
 
 ```graphql
 query ObtenerOpcionesViaje($destinoId: ID!) {
@@ -484,9 +481,7 @@ query ObtenerOpcionesViaje($destinoId: ID!) {
 }
 ```
 
-### Variables
-
-Para consultar las alternativas de Tokio:
+### Ejemplo de variables
 
 ```json
 {
@@ -494,268 +489,348 @@ Para consultar las alternativas de Tokio:
 }
 ```
 
-### Respuesta
+### Comportamientos disponibles
 
-El servicio devuelve información agrupada en dos colecciones:
+| Identificador | Resultado |
+|---|---|
+| Destino válido | Colecciones de vuelos y hoteles. |
+| Destino inexistente, por ejemplo `paris` | Sin opciones de viaje para ese identificador. |
+| `error-graphql` | Respuesta con errores GraphQL simulados. |
 
-```text
-opcionesViaje
-├── vuelos
-│   ├── id
-│   ├── aerolinea
-│   ├── origen
-│   ├── destino
-│   ├── fechaSalida
-│   ├── precioCLP
-│   └── disponible
-│
-└── hoteles
-    ├── id
-    ├── nombre
-    ├── fechaEntrada
-    ├── fechaSalida
-    ├── precioNocheCLP
-    └── disponible
-```
+Durante las pruebas se utilizan también handlers personalizados para representar colecciones vacías y cambios de disponibilidad.
 
-### Implementación
+### Archivos participantes
 
-**`src/graphql/apolloClient.js`**
+- `src/graphql/apolloClient.js`: configura el enlace HTTP y `InMemoryCache`.
+- `src/graphql/consultas.js`: define la operación `ObtenerOpcionesViaje`.
+- `src/mocks/graphqlHandlers.js`: intercepta y responde a la operación.
+- `src/mocks/datosViajes.js`: reúne las alternativas simuladas.
+- `src/pages/DetalleDestino.jsx`: consulta con `useQuery()` y actualiza con `refetch()`.
+- `src/components/VueloTarjeta.jsx` y `HotelTarjeta.jsx`: presentan los resultados.
 
-Configura Apollo Client, el enlace HTTP y la caché.
-
-**`src/graphql/consultas.js`**
-
-Define la operación GraphQL `ObtenerOpcionesViaje`.
-
-**`src/mocks/graphqlHandlers.js`**
-
-Intercepta la operación GraphQL y devuelve información simulada.
-
-**`src/mocks/datosViajes.js`**
-
-Contiene los datos ficticios de vuelos y hoteles asociados a cada destino.
-
-**`src/pages/DetalleDestino.jsx`**
-
-Ejecuta la consulta mediante `useQuery()` y presenta los resultados.
-
-### Consideración técnica
-
-El backend GraphQL es simulado.
-
-MSW intercepta las operaciones configuradas y devuelve respuestas compatibles con GraphQL.
-
-No se implementa un servidor GraphQL completo con un esquema ejecutable y resolvers independientes.
+La integración representa el contrato de comunicación de GraphQL mediante respuestas simuladas. No incluye un servidor GraphQL real con esquema ejecutable, resolvers y base de datos.
 
 ---
 
-## 🧪 Pruebas funcionales
+## 🧪 Pruebas funcionales manuales
 
-Las siguientes pruebas permiten verificar las principales funcionalidades de la aplicación.
+Los siguientes procedimientos permiten reproducir las comprobaciones funcionales de la semana 5 y verificar la interfaz tras una nueva compilación o publicación. Los resultados de las pruebas automatizadas de la semana 6 se documentan en la sección siguiente.
 
-### Prueba 1: Consulta REST correcta
+| ID | Escenario | Procedimiento | Resultado esperado |
+|---|---|---|---|
+| PF-01 | Consulta REST correcta | Acceder a `/#/destinos`. | Estado de carga y seis destinos visibles. |
+| PF-02 | Error HTTP 500 | Acceder a `/#/destinos?simular=500`. | Mensaje de error y alternativas de recuperación. |
+| PF-03 | JSON inválido | Acceder a `/#/destinos?simular=json-invalido`. | Mensaje específico de JSON inválido. |
+| PF-04 | Error de conexión | Acceder a `/#/destinos?simular=red`. | Mensaje de fallo de conexión. |
+| PF-05 | Actualización REST | Abrir Network y presionar **Actualizar destinos**. | Nueva solicitud REST. |
+| PF-06 | Consulta GraphQL | Acceder a `/#/destinos/tokio`. | Dos vuelos y dos hoteles asociados a Tokio. |
+| PF-07 | Cambio de destino | Navegar de Tokio a Madrid (`/#/destinos/madrid`). | Opciones correspondientes al nuevo destino. |
+| PF-08 | Actualización GraphQL | Abrir Network y presionar **Actualizar disponibilidad**. | Nueva consulta mediante `refetch()`. |
+| PF-09 | Destino inexistente | Acceder a `/#/destinos/paris`. | Mensaje de destino no encontrado. |
+| PF-10 | Error GraphQL | Acceder a `/#/destinos/error-graphql`. | Mensaje informativo de error. |
+| PF-11 | Navegación | Recorrer Inicio, Destinos, detalle y una ruta desconocida; recargar la página. | Navegación coherente, página 404 y conservación de la ruta con HashRouter. |
 
-**Ruta:**
-
-```text
-/#/destinos
-```
-
-**Resultado esperado:**
-
-- Se muestra el indicador de carga.
-- MSW intercepta `GET /api/destinos`.
-- El servicio responde con HTTP 200.
-- Se muestran seis destinos turísticos.
-
-### Prueba 2: Error HTTP 500
-
-**Ruta:**
-
-```text
-/#/destinos?simular=500
-```
-
-**Resultado esperado:**
-
-- MSW devuelve una respuesta HTTP 500.
-- La aplicación muestra un mensaje de error.
-- Se presentan alternativas de recuperación.
-
-### Prueba 3: JSON inválido
-
-**Ruta:**
-
-```text
-/#/destinos?simular=json-invalido
-```
-
-**Resultado esperado:**
-
-La aplicación informa que el servidor devolvió información JSON inválida.
-
-Este escenario permite comprobar que se distingue un error de procesamiento de datos de un problema de conexión.
-
-### Prueba 4: Error de conexión
-
-**Ruta:**
-
-```text
-/#/destinos?simular=red
-```
-
-**Resultado esperado:**
-
-La aplicación informa que no fue posible establecer comunicación con el servicio de destinos.
-
-### Prueba 5: Actualización de destinos
-
-1. Ingresar a Destinos.
-2. Esperar a que aparezcan los resultados.
-3. Abrir las herramientas de desarrollo del navegador.
-4. Seleccionar la pestaña Network.
-5. Presionar **Actualizar destinos**.
-
-**Resultado esperado:**
-
-Se realiza una nueva solicitud HTTP y se actualiza la caché de destinos.
-
-### Prueba 6: Consulta GraphQL
-
-**Ruta:**
-
-```text
-/#/destinos/tokio
-```
-
-**Resultado esperado:**
-
-- Apollo Client ejecuta `ObtenerOpcionesViaje`.
-- Se realiza una solicitud `POST /graphql`.
-- MSW responde con HTTP 200.
-- La interfaz presenta dos vuelos y dos hoteles asociados a Tokio.
-
-### Prueba 7: Cambio de destino
-
-Ingresar a:
-
-```text
-/#/destinos/madrid
-```
-
-**Resultado esperado:**
-
-La aplicación muestra las alternativas correspondientes a Madrid y no reutiliza incorrectamente los datos de Tokio.
-
-### Prueba 8: Actualización GraphQL
-
-1. Ingresar al detalle de Tokio.
-2. Abrir Network.
-3. Presionar **Actualizar disponibilidad**.
-4. Comprobar la solicitud HTTP.
-
-**Resultado esperado:**
-
-Apollo Client ejecuta nuevamente la consulta GraphQL mediante `refetch()`.
-
-### Prueba 9: Destino inexistente
-
-Ingresar a:
-
-```text
-/#/destinos/paris
-```
-
-**Resultado esperado:**
-
-La interfaz informa que no existen opciones disponibles para el destino solicitado.
-
-### Prueba 10: Error GraphQL simulado
-
-Ingresar a:
-
-```text
-/#/destinos/error-graphql
-```
-
-**Resultado esperado:**
-
-La operación GraphQL devuelve un error simulado y la aplicación presenta un mensaje informativo.
-
-### Prueba 11: Navegación
-
-Comprobar las siguientes situaciones:
-
-- Navegación desde Inicio hasta Destinos.
-- Acceso al detalle de un destino.
-- Regreso al listado.
-- Funcionamiento de rutas dinámicas.
-- Visualización de la página 404.
-- Actualización del navegador sin perder la ruta seleccionada.
+Para inspeccionar las solicitudes, utilizar las herramientas de desarrollo del navegador y su pestaña **Network**. Las rutas de la tabla son relativas a la URL base del proyecto.
 
 ---
 
-## 🧩 Arquitectura de integración
+## ✅ Pruebas automatizadas — Semana 6
 
-La aplicación integra dos mecanismos de comunicación:
+### Estrategia de pruebas
 
-```text
-                       USUARIO
-                          |
-                          v
-                     VIAJES SHIRO
-                          |
-                          v
-                     React Router
-                          |
-             +------------+------------+
-             |                         |
-             v                         v
-         Destinos.jsx           DetalleDestino.jsx
-             |                         |
-             v                         v
-      destinosService.js           Apollo Client
-             |                         |
-             v                         v
-          Fetch API                   GraphQL
-             |                         |
-             v                         v
-      GET /api/destinos          POST /graphql
-             |                         |
-             v                         v
-         MSW REST                  MSW GraphQL
-             |                         |
-             v                         v
-      Lista de destinos          Vuelos y hoteles
-             |                         |
-             +------------+------------+
-                          |
-                          v
-                    Interfaz React
+Se implementaron pruebas unitarias e integraciones automatizadas para validar tanto los módulos individuales como sus interacciones. Las pruebas se concentran en el comportamiento observable de la interfaz y los resultados de las solicitudes, sin requerir un backend externo.
+
+Jest organiza y ejecuta las suites, mientras que React Testing Library permite renderizar componentes, consultar elementos del DOM y comprobar la respuesta de la aplicación ante acciones del usuario. Las pruebas de integración emplean las implementaciones reales del servicio REST y del cliente GraphQL, con sus solicitudes interceptadas por MSW.
+
+### Configuración del entorno
+
+| Elemento | Configuración |
+|---|---|
+| `jest.config.js` | Descubrimiento de suites, transformación JSX, ESM, cobertura y umbrales. |
+| `jest-fixed-jsdom` | Entorno DOM y compatibilidad de API web con Node.js. |
+| `babel-jest` | Transformación de JSX con módulos ESM preservados. |
+| `tests/setup.js` | Extensiones Jest DOM y ciclo de vida de MSW. |
+| `tests/styleMock.js` | Sustitución de importaciones CSS durante pruebas funcionales. |
+| `src/mocks/server.js` | Servidor de interceptación de MSW para Node.js. |
+
+El script de Jest utiliza `node --experimental-vm-modules` para ejecutar las pruebas ESM. La advertencia experimental que Node.js puede mostrar no representa por sí sola un fallo de las pruebas.
+
+### Integración de MSW
+
+El servidor de pruebas comparte los handlers REST y GraphQL con el entorno de navegador. En cada suite se aplica el siguiente ciclo:
+
+```javascript
+beforeAll(() => {
+  server.listen({
+    onUnhandledFrame: 'error'
+  })
+})
+
+afterEach(() => {
+  server.resetHandlers()
+})
+
+afterAll(() => {
+  server.close()
+})
 ```
 
-### Ventajas de esta organización
+- `beforeAll()`: inicia la interceptación y configura los frames sin handler para generar un error.
+- `afterEach()`: elimina las sustituciones temporales de handlers.
+- `afterAll()`: cierra el servidor de interceptación.
 
-La aplicación separa los servicios según su responsabilidad.
+Los handlers personalizados creados con `server.use()` permiten reproducir respuestas incorrectas, errores HTTP, listados vacíos y cambios de disponibilidad sin modificar los handlers originales. Las pruebas de detalle construyen un cliente Apollo independiente por renderizado para evitar la reutilización de su caché entre casos.
 
-REST proporciona el listado general de destinos.
+### Suites y resultados
 
-GraphQL permite solicitar información asociada al destino seleccionado.
+| Suite | Clasificación | Casos principales | Superadas |
+|---|---|---|---:|
+| `components/DestinoTarjeta.test.jsx` | Unitaria | Contenido, actividades y enlace al detalle. | 3/3 |
+| `components/VueloTarjeta.test.jsx` | Unitaria | Presentación, precio y disponibilidad. | 3/3 |
+| `components/HotelTarjeta.test.jsx` | Unitaria | Presentación, precio y disponibilidad. | 3/3 |
+| `utils/formatoPrecio.test.js` | Unitaria | Formato monetario en pesos chilenos. | 4/4 |
+| `integration/msw.test.js` | Integración | Interceptación de REST y GraphQL. | 2/2 |
+| `services/destinosService.test.js` | Integración | Respuestas, errores y comportamiento de la caché. | 8/8 |
+| `pages/Destinos.test.jsx` | Integración | Carga, actualización, errores, recuperación y listado vacío. | 6/6 |
+| `pages/DetalleDestino.test.jsx` | Integración | Carga, resultados, errores y actualización GraphQL. | 4/4 |
+| `integration/App.test.jsx` | Integración | Portada, navegación, ruta activa y recuperación desde 404. | 3/3 |
+| **Total** | **9 suites** | **13 pruebas unitarias y 23 de integración** | **36/36** |
 
-Los componentes React administran la presentación y las interacciones del usuario.
+### Matriz de verificación automatizada
 
-Los servicios y clientes de comunicación centralizan la obtención de información.
+| Área | Comportamiento comprobado | Resultado |
+|---|---|---|
+| Componentes | Información de destinos, vuelos, hoteles y disponibilidad. | Satisfactorio |
+| Utilidades | Formato monetario CLP. | Satisfactorio |
+| REST | Recuperación correcta de los seis destinos. | Satisfactorio |
+| REST | Gestión de HTTP 500, HTTP 503, JSON inválido, error de red y estructura incorrecta. | Satisfactorio |
+| Caché REST | Reutilización de datos y actualización forzada mediante nuevas solicitudes. | Satisfactorio |
+| Página Destinos | Indicadores de carga, actualización y renderizado de tarjetas. | Satisfactorio |
+| Página Destinos | Mensajes de error, reintento y listado vacío. | Satisfactorio |
+| GraphQL | Interceptación de la operación con la variable de destino. | Satisfactorio |
+| Página DetalleDestino | Vuelos, hoteles, estados de carga y disponibilidad. | Satisfactorio |
+| Página DetalleDestino | Error GraphQL, destino inexistente y actualización con colecciones vacías. | Satisfactorio |
+| Navegación | Inicio, acceso a Destinos, ruta activa, página 404 y regreso al inicio. | Satisfactorio |
+
+### Ejecutar las pruebas
+
+Todas las suites:
+
+```bash
+npm test
+```
+
+Una suite específica:
+
+```bash
+npm test -- tests/pages/Destinos.test.jsx
+```
+
+Modo observación:
+
+```bash
+npm run test:watch
+```
+
+Pruebas con cobertura:
+
+```bash
+npm run test:coverage
+```
+
+### Resultado de ejecución registrado
+
+La ejecución final local con cobertura produjo el siguiente resumen:
+
+```text
+Test Suites: 9 passed, 9 total
+Tests:       36 passed, 36 total
+Snapshots:   0 total
+Time:        10.406 s
+Ran all test suites.
+```
+
+El tiempo registrado corresponde a una ejecución concreta y puede variar según el equipo. Las 36 pruebas se completaron satisfactoriamente; no se utilizaron snapshots.
+
+### Resultados de cobertura
+
+Jest utiliza el proveedor de cobertura `v8` y el patrón `src/**/*.{js,jsx}` para incluir los archivos JavaScript y JSX de `src`, incluso aquellos sin pruebas. No se excluyeron archivos de ese conjunto para incrementar los porcentajes.
+
+| Métrica | Mínimo académico | Umbral interno | Cobertura registrada | Resultado |
+|---|---:|---:|---:|---|
+| Sentencias (Statements) | 50 % | 70 % | **95,56 % (1013/1060)** | Superado |
+| Ramas (Branches) | No especificado | 70 % | **93,84 % (122/130)** | Superado |
+| Funciones (Functions) | 50 % | 70 % | **92,00 % (23/25)** | Superado |
+| Líneas (Lines) | 50 % | 70 % | **95,56 % (1013/1060)** | Superado |
+
+Las tres métricas exigidas superan el 50 % solicitado en la actividad y también el umbral voluntario del 70 %. La cobertura no equivale a una garantía de ausencia de defectos; indica qué partes del código fueron ejecutadas durante las pruebas.
+
+#### Evolución de la cobertura
+
+| Métrica | 8 suites / 33 pruebas | 9 suites / 36 pruebas | Diferencia |
+|---|---:|---:|---:|
+| Sentencias | 79,71 % | 95,56 % | +15,85 pp |
+| Ramas | 89,51 % | 93,84 % | +4,33 pp |
+| Funciones | 70,83 % | 92,00 % | +21,17 pp |
+| Líneas | 79,71 % | 95,56 % | +15,85 pp |
+
+Las pruebas de navegación añadieron la ejecución de `App.jsx`, la barra de navegación, la página de inicio, la página 404 y la configuración de Apollo Client.
+
+#### Cobertura por archivo
+
+Los porcentajes de la siguiente tabla corresponden al reporte final de Jest.
+
+| Archivo | Stmts | Branch | Funcs | Lines | Líneas sin cubrir |
+|---|---:|---:|---:|---:|---|
+| **All files** | **95,56 %** | **93,84 %** | **92 %** | **95,56 %** | — |
+| `src/App.jsx` | 100 % | 100 % | 100 % | 100 % | — |
+| `src/main.jsx` | 0 % | 0 % | 0 % | 0 % | 1–26 |
+| `components/BarraNavegacion.jsx` | 100 % | 100 % | 100 % | 100 % | — |
+| `components/DestinoTarjeta.jsx` | 100 % | 100 % | 100 % | 100 % | — |
+| `components/HotelTarjeta.jsx` | 100 % | 100 % | 100 % | 100 % | — |
+| `components/VueloTarjeta.jsx` | 100 % | 100 % | 100 % | 100 % | — |
+| `graphql/apolloClient.js` | 100 % | 100 % | 100 % | 100 % | — |
+| `graphql/consultas.js` | 100 % | 100 % | 100 % | 100 % | — |
+| `mocks/browser.js` | 0 % | 0 % | 0 % | 0 % | 1–8 |
+| `mocks/datosViajes.js` | 98,79 % | 85,71 % | 100 % | 98,79 % | 54 |
+| `mocks/graphqlHandlers.js` | 100 % | 100 % | 100 % | 100 % | — |
+| `mocks/handlers.js` | 100 % | 100 % | 100 % | 100 % | — |
+| `mocks/server.js` | 100 % | 100 % | 100 % | 100 % | — |
+| `pages/Destinos.jsx` | 99,40 % | 96,15 % | 100 % | 99,40 % | 63 |
+| `pages/DetalleDestino.jsx` | 99,36 % | 100 % | 100 % | 99,36 % | 24 |
+| `pages/Inicio.jsx` | 100 % | 100 % | 100 % | 100 % | — |
+| `pages/PaginaNoEncontrada.jsx` | 100 % | 100 % | 100 % | 100 % | — |
+| `services/destinosService.js` | 93,15 % | 93,02 % | 100 % | 93,15 % | 28–29, 61–62, 70–75 |
+| `utils/formatoPrecio.js` | 100 % | 100 % | 100 % | 100 % | — |
+| `utils/urlApi.js` | 100 % | 50 % | 100 % | 100 % | 2 |
+
+Los archivos `main.jsx` y `browser.js` corresponden al arranque de la aplicación y del Service Worker en un navegador real. Permanecen incluidos en la medición, aunque las pruebas ejecutan la aplicación mediante `MemoryRouter` y la infraestructura de interceptación de Node.js.
+
+También existen caminos de ejecución no cubiertos en otros módulos. No se afirma haber alcanzado el 100 % de cobertura ni haber validado todos los escenarios posibles.
+
+#### Umbrales mínimos automatizados
+
+La configuración establece los siguientes valores globales:
+
+```javascript
+coverageThreshold: {
+  global: {
+    statements: 70,
+    branches: 70,
+    functions: 70,
+    lines: 70
+  }
+}
+```
+
+Si alguna de las métricas desciende por debajo del 70 %, la ejecución con cobertura devuelve un resultado fallido, incluso si todas las pruebas individuales pasan.
+
+#### Informes generados
+
+| Archivo | Utilidad |
+|---|---|
+| `coverage/index.html` | Informe HTML navegable por directorios y archivos. |
+| `coverage/coverage-summary.json` | Resumen de métricas en formato JSON. |
+| `coverage/lcov.info` | Reporte LCOV para herramientas compatibles de análisis. |
+| `coverage/lcov-report/index.html` | Vista HTML adicional del reporte LCOV. |
+
+Para abrir el informe en Windows después de generar la cobertura:
+
+```cmd
+start coverage/index.html
+```
+
+La carpeta `coverage/` se genera automáticamente y está excluida del control de versiones y de ESLint. Las capturas relevantes se conservan por separado en `docs/evidencias/`.
 
 ---
 
-## 🎨 Diseño visual
+## 📸 Evidencias de validación
 
-Viajes Shiro utiliza una identidad gráfica inspirada en los viajes, el mar y los paisajes naturales.
+Las siguientes evidencias documentan los resultados de la semana 6. Las capturas se almacenan en el repositorio para que puedan consultarse sin ejecutar previamente el proyecto.
 
-### Paleta de colores
+### Evidencia 1 — Ejecución de Jest
 
-| Color | Código |
+Validación de las nueve suites y las 36 pruebas satisfactorias.
+
+![Ejecución satisfactoria de 9 suites y 36 pruebas](docs/evidencias/01-pruebas-jest.png)
+
+### Evidencia 2 — Cobertura global
+
+Resultado obtenido al ejecutar `npm run test:coverage`, con las cuatro métricas globales y el detalle por archivo.
+
+![Resultados de cobertura de Jest](docs/evidencias/02-cobertura-global.png)
+
+### Evidencia 3 — Reporte HTML
+
+Visualización del informe de cobertura generado por Jest en el navegador.
+
+![Informe HTML de cobertura](docs/evidencias/03-reporte-cobertura-html.png)
+
+### Evidencia 4 — Análisis estático
+
+Validación del código mediante ESLint después de excluir los artefactos generados del análisis.
+
+![Ejecución satisfactoria de ESLint](docs/evidencias/04-eslint.png)
+
+### Evidencia 5 — Compilación de producción
+
+Generación satisfactoria de la aplicación estática mediante Vite.
+
+![Compilación de producción mediante Vite](docs/evidencias/05-build.png)
+
+---
+
+## 🔍 Calidad del código
+
+### Análisis estático
+
+```bash
+npm run lint
+```
+
+ESLint analiza el código fuente, los archivos de configuración y las pruebas según las reglas definidas en el proyecto. Se excluyen los directorios generados `dist/` y `coverage/`, además de `public/mockServiceWorker.js`, distribuido por MSW.
+
+Resultado de la validación local final: **0 errores y 0 advertencias**.
+
+### Compilación y vista previa
+
+```bash
+npm run build
+npm run preview
+```
+
+La compilación genera los recursos estáticos en `dist/`. La vista previa permite revisar localmente esos archivos antes de publicar una nueva versión.
+
+### Resumen de validaciones locales
+
+| Validación | Resultado registrado |
+|---|---|
+| Jest | 9/9 suites y 36/36 pruebas satisfactorias. |
+| Cobertura | Todas las métricas superan el umbral global del 70 %. |
+| ESLint | Sin errores ni advertencias. |
+| Vite build | Compilación de producción satisfactoria. |
+
+### Trazabilidad de los requisitos de la semana 6
+
+| Requisito académico | Implementación | Evidencia |
+|---|---|---|
+| Utilización de Jest | Configuración de Jest y nueve suites. | `jest.config.js`, `tests/`, evidencia 1. |
+| Utilización de React Testing Library | Pruebas de componentes, páginas e interacciones. | Suites JSX, evidencia 1. |
+| Simulación de integraciones con MSW | Reutilización de handlers REST y GraphQL en Node.js. | `src/mocks/server.js`, `tests/setup.js`, `msw.test.js`. |
+| Cobertura superior al 50 % en sentencias, funciones y líneas | 95,56 %, 92 % y 95,56 %, respectivamente. | Evidencias 2 y 3. |
+| Organización y documentación | Suites clasificadas por responsabilidad y procedimientos reproducibles. | Estructura del proyecto y presente README. |
+
+Esta matriz documenta los requisitos técnicos verificados, sin anticipar la calificación que determine el docente.
+
+---
+
+## 🎨 Diseño visual y accesibilidad
+
+### Identidad visual
+
+La estética de Viajes Shiro combina tonos marinos, turquesa y arena, acompañados de elementos gráficos vinculados a los viajes.
+
+| Color | Código hexadecimal |
 |---|---|
 | Azul profundo | `#123047` |
 | Turquesa | `#168A8A` |
@@ -765,140 +840,79 @@ Viajes Shiro utiliza una identidad gráfica inspirada en los viajes, el mar y lo
 
 ### Diseño responsive
 
-La interfaz utiliza CSS Grid, Flexbox y media queries para adaptar los componentes a diferentes tamaños de pantalla.
+Los estilos emplean CSS Grid, Flexbox y media queries para adaptar la navegación, la portada, las tarjetas y los estados de interfaz a distintos tamaños de pantalla.
 
-Se consideran especialmente:
+### Accesibilidad
 
-- Menú de navegación.
-- Página de inicio.
-- Tarjetas de destinos.
-- Tarjetas de vuelos.
-- Tarjetas de hoteles.
-- Mensajes de error y carga.
-- Botones y alternativas de navegación.
+La aplicación incorpora HTML semántico, enlaces para navegación, botones para acciones, identificación visual de la ruta activa, indicadores de carga con `output`, mensajes de error con `role="alert"`, elementos decorativos con `aria-hidden`, estilos de foco y consideración de las preferencias de movimiento reducido.
 
----
-
-## ♿ Accesibilidad
-
-La aplicación incorpora prácticas básicas de accesibilidad:
-
-- Utilización de HTML semántico.
-- Uso de enlaces para navegación.
-- Uso de botones para ejecutar acciones.
-- Identificación visual de la ruta activa.
-- Indicadores de carga mediante `output`.
-- Mensajes de error mediante `role="alert"`.
-- Identificación de elementos decorativos mediante `aria-hidden`.
-- Consideración de las preferencias de movimiento reducido.
-- Estilos de foco para navegación mediante teclado.
-- Diseño adaptable a dispositivos móviles.
-
----
-
-## 🔍 Calidad del código
-
-El proyecto utiliza ESLint para analizar el código fuente y detectar posibles problemas.
-
-### Ejecutar ESLint
-
-```bash
-npm run lint
-```
-
-### Generar la compilación de producción
-
-```bash
-npm run build
-```
-
-Este comando genera los archivos estáticos de la aplicación en el directorio `dist`.
-
-### Vista previa de producción
-
-```bash
-npm run preview
-```
-
-**Importante:** la compilación de producción incluye la configuración para inicializar MSW. Después de `npm run build`, ejecuta `npm run preview` para verificar localmente la versión compilada; la aplicación también está publicada en GitHub Pages.
+Las pruebas con React Testing Library utilizan roles accesibles y nombres de elementos cuando corresponde. Esto contribuye a comprobar la semántica de la interfaz, pero no constituye una auditoría integral de accesibilidad ni una certificación WCAG.
 
 ---
 
 ## 🌐 Publicación en GitHub Pages
 
-La aplicación está publicada en GitHub Pages y su despliegue se realiza automáticamente mediante GitHub Actions.
+La aplicación se encuentra publicada en:
 
-La publicación utiliza:
+https://panshoow.github.io/viajes-shiro/
 
-- Un repositorio público de GitHub.
-- La compilación de producción generada mediante Vite.
-- La configuración de la ruta base del proyecto.
-- React Router mediante `HashRouter`.
-- MSW configurado para interceptar solicitudes REST y GraphQL en la versión publicada.
+El archivo `.github/workflows/deploy.yml` configura el despliegue automático al incorporar cambios a `main` y permite también la ejecución manual del workflow.
 
-**GitHub Pages:** https://panshoow.github.io/viajes-shiro/
+```text
+Push a main
+     |
+     v
+ GitHub Actions
+     |
+     v
+ build: instalar dependencias y compilar
+     |
+     v
+ Subir artefacto dist/
+     |
+     v
+ deploy: publicar en GitHub Pages
+```
 
-El workflow `.github/workflows/deploy.yml` separa la compilación y la publicación en dos trabajos: `build` y `deploy` (`needs: build`).
+La tarea `deploy` depende de la finalización satisfactoria de `build`. Vite utiliza `/viajes-shiro/` como ruta base de producción y React Router administra las rutas internas mediante `HashRouter`. MSW se inicializa en la aplicación publicada para ofrecer las integraciones simuladas.
 
-Vite utiliza la ruta base `/viajes-shiro/` para generar correctamente los recursos estáticos.
-
-La navegación se implementa mediante HashRouter.
-
-Los servicios REST y GraphQL se simulan utilizando MSW, que se inicializa tanto en desarrollo como en producción.
-
-La publicación se realiza automáticamente cuando se incorporan cambios a la rama principal `main`.
+El workflow existente automatiza la compilación y publicación. Los resultados de Jest, cobertura y ESLint documentados en este README corresponden a la validación local de la semana 6. Su ejecución dentro del workflow no se atribuye a la configuración actual.
 
 ---
 
 ## 🌍 Compatibilidad entre navegadores
 
-La versión publicada se ha comprobado funcionalmente. Para documentar la compatibilidad entre navegadores, se propone la siguiente matriz; sus resultados individuales deben registrarse después de ejecutar cada prueba en el navegador correspondiente.
+Durante la semana 5 se realizaron comprobaciones manuales de la aplicación publicada en Google Chrome, Microsoft Edge y Mozilla Firefox, según el registro del desarrollador.
 
-### Matriz de pruebas
+| Navegador | Resultado general comunicado | Tipo de evidencia disponible |
+|---|---|---|
+| Google Chrome | Funcionamiento satisfactorio | Registro de comprobación manual. |
+| Microsoft Edge | Funcionamiento satisfactorio | Registro de comprobación manual. |
+| Mozilla Firefox | Funcionamiento satisfactorio | Registro de comprobación manual. |
 
-| Navegador | Verificaciones |
-|---|---|
-| Google Chrome | Navegación, REST, GraphQL y diseño responsive. |
-| Microsoft Edge | Navegación, REST, GraphQL y diseño responsive. |
-| Mozilla Firefox | Navegación, REST, GraphQL y diseño responsive. |
+No se conservan capturas individuales por navegador de aquella ejecución ni un detalle desglosado de cada escenario por navegador. Por ello, no se atribuye un resultado específico a cada combinación de navegador y caso funcional.
 
-Se comprobarán especialmente:
-
-- Carga de la página principal.
-- Navegación mediante React Router.
-- Visualización de destinos.
-- Consultas GraphQL.
-- Estados de carga.
-- Manejo de errores.
-- Actualización de datos.
-- Compatibilidad visual.
-
-**Estado de la matriz:** pendientes de registrar resultados individuales por navegador. No se atribuyen pruebas a Chrome, Edge o Firefox sin evidencia específica.
+Las pruebas automatizadas de la semana 6 se ejecutan en un entorno JSDOM sobre Node.js; no sustituyen las comprobaciones visuales ni las pruebas de extremo a extremo en navegadores reales. Se recomienda repetir los procedimientos de la sección de pruebas funcionales manuales después de publicar una nueva versión.
 
 ---
 
 ## 📌 Alcance y limitaciones
 
-El proyecto fue desarrollado con fines académicos.
+Viajes Shiro es un proyecto académico de demostración. Los datos de destinos, fechas, precios y disponibilidad se utilizan con fines ilustrativos.
 
-Por tanto:
+- No existe una base de datos persistente ni un backend REST o GraphQL real.
+- No se realizan reservas, pagos ni consultas a inventarios comerciales.
+- No se implementa autenticación de usuarios.
+- La caché REST y la caché de Apollo Client se mantienen en memoria.
+- Los informes de cobertura no equivalen a una garantía de ausencia de errores.
+- El arranque del Service Worker y la aplicación en un navegador real no se cubren mediante las suites actuales de Jest.
+- No se incorpora una suite E2E con un navegador real ni una auditoría exhaustiva de rendimiento, seguridad o accesibilidad.
 
-- No utiliza una base de datos real.
-- Los servicios REST y GraphQL son simulados.
-- No realiza reservas reales.
-- No procesa pagos.
-- No consulta inventarios reales de aerolíneas u hoteles.
-- Los precios, fechas y disponibilidades son ficticios.
-- Las respuestas simuladas se utilizan exclusivamente para demostrar las integraciones.
-- La caché REST utiliza un tiempo de expiración de 60 segundos.
-- La caché de Apollo Client se mantiene en memoria.
-- No incorpora autenticación de usuarios.
-
-La aplicación permite explorar y comparar alternativas simuladas, pero no constituye una plataforma comercial de reservas.
+Estas limitaciones son coherentes con el alcance de la actividad de integración frontend y pruebas automatizadas.
 
 ---
 
-## 📚 Información académica
+## 🎓 Información académica
 
 | Campo | Información |
 |---|---|
@@ -907,18 +921,26 @@ La aplicación permite explorar y comparar alternativas simuladas, pero no const
 | Asignatura | Desarrollo Frontend II |
 | Código | PFY2202 |
 | Experiencia de aprendizaje | 2 |
-| Semana | 5 |
-| Evaluación | Sumativa |
-| Actividad | Integrando nuestro frontend con backend |
+| Semana 5 | Evaluación sumativa — Integrando nuestro frontend con backend. |
+| Semana 6 | Evaluación formativa — Desarrollando y ejecutando pruebas unitarias. |
 | Modalidad | Individual |
+| Proyecto | Viajes Shiro |
+
+El desarrollo de la semana 6 se realiza sobre el repositorio original de la semana 5 para mantener la continuidad del código y su historial de versiones. Se conserva el nombre `viajes-shiro`, en lugar de la nomenclatura de repositorio sugerida en las instrucciones de esta semana.
 
 ---
 
-## 🔗 Repositorio
+## 🔗 Referencias técnicas
 
-**Proyecto:** Viajes Shiro  
-**GitHub:** https://github.com/PanshoOw/viajes-shiro  
-**Aplicación web:** https://panshoow.github.io/viajes-shiro/
+- [React](https://react.dev/)
+- [Vite](https://vite.dev/)
+- [React Router](https://reactrouter.com/)
+- [Apollo Client](https://www.apollographql.com/docs/react/)
+- [Mock Service Worker](https://mswjs.io/)
+- [Jest](https://jestjs.io/)
+- [React Testing Library](https://testing-library.com/docs/react-testing-library/intro/)
+- [ESLint](https://eslint.org/)
+- [GitHub Pages](https://docs.github.com/en/pages)
 
 ---
 
@@ -926,4 +948,4 @@ La aplicación permite explorar y comparar alternativas simuladas, pero no const
 
 ### Descubre el mundo, vive nuevas historias.
 
-Proyecto académico desarrollado para aplicar conocimientos de React, integración REST, GraphQL, Apollo Client, servicios backend simulados y optimización de consultas.
+Proyecto académico que integra React, REST, GraphQL, simulación de servicios, arquitectura modular y pruebas automatizadas, con publicación web y resultados reproducibles.
